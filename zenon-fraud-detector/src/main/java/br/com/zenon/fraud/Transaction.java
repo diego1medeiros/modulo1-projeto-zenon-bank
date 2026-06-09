@@ -1,5 +1,13 @@
-package br.com.zenon.model;
+package br.com.zenon.fraud;
 
-public record Transaction(step, type, amount, nameOrig, oldbalanceOrg,
-                          newbalanceOrig, nameDest, oldbalanceDest, newbalanceDest, isFraud, isFlaggedFraud) {
+import java.math.BigDecimal;
+
+public record Transaction(int step,
+                          TransactionType type,
+                          BigDecimal amount,
+                          TransactionCustomer origin,
+                          TransactionCustomer recipient,
+                          Boolean isFraud,
+                          Boolean isFlaggedFraud) {
+
 }
