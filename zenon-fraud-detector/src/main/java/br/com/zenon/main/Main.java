@@ -4,6 +4,7 @@ import br.com.zenon.fraud.*;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Map;
 
 public class Main {
 
@@ -63,7 +64,31 @@ public class Main {
         List<Transaction> transactionsBadData = transactionIngestor.read("data/paysim_with_bad_data.csv");
         transactionsBadData.forEach(System.out::println);
         System.out.println(transactionsBadData.size());
+        IO.println("______________________________________________________________________");
+
+        FraudAnalyzer fraudAnalyzer = new FraudAnalyzer(transactions);
+
+        long fruadCount = fraudAnalyzer.countFraudes();
+        System.out.println("Total de fraudes " + fruadCount);
+
+        List<BigDecimal> highestFruads = fraudAnalyzer.findHighestValueFradusAmounts(3);
+        System.out.println("Top 3 fraudes de maior valor");
+        highestFruads.forEach(amout-> System.out.println("- %.2f".formatted(amout)));
+
+        System.out.println("Top 5 suspeitos");
+
+        List<String> suspiciousClients = fraudAnalyzer.findTopSuspiciousClients(5);
+        suspiciousClients.forEach(System.out::println);
+
+        BigDecimal prejuizos = fraudAnalyzer.calculateTotalFraudLoss();
+        System.out.println("Total de prejuizos " + prejuizos);
+
+        Map<TransactionType,Long> fraudCountByType =fraudAnalyzer.countFraudsByType();
+        System.out.println("Fraudes por Tipo");
+        fraudCountByType.forEach((type, count)->System.out.println("- %s: %d".formatted(type,count)));
+
     }
+
 }
 
 

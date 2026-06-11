@@ -11,13 +11,15 @@ import java.util.*;
 
 public class TransactionIngestor {
 
+    private static final int FRAUD_LIMIT = 50_000;
+
     public List<Transaction> read(String filname) {
 
         Path path = Path.of(filname);
         try {
             List<String> lines = Files.readAllLines(path);
 
-            return lines.stream().skip(1).limit(1000).map(this::parseTransaction).filter(Optional::isPresent).map(Optional::get).toList();
+            return lines.stream().skip(1).limit(FRAUD_LIMIT).map(this::parseTransaction).filter(Optional::isPresent).map(Optional::get).toList();
 
         } catch (Exception e) {
             throw new RuntimeException("Erro ao ler o arquivo " + filname, e);

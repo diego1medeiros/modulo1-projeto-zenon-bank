@@ -11,7 +11,7 @@ public TransactionCustomer {
     Objects.requireNonNull(name);
     Objects.requireNonNull(oldBalance);
     Objects.requireNonNull(newBalance);
-    
+
     if (oldBalance.signum() < 0) throw new IllegalArgumentException("O valor de oldBalance deve ser positivo ou zero:  " + oldBalance);
     if (newBalance.signum() < 0) throw new IllegalArgumentException("O valor de oldBalance deve ser positivo ou zero:  " + newBalance);
     if (name.trim().isEmpty()) throw new IllegalArgumentException("nome no pode ser vazio" + name);
