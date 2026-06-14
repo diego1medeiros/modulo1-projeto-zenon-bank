@@ -5,6 +5,7 @@ import br.com.zenon.fraud.*;
 import java.math.BigDecimal;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 
 public class Main {
 
@@ -87,7 +88,37 @@ public class Main {
         System.out.println("Fraudes por Tipo");
         fraudCountByType.forEach((type, count)->System.out.println("- %s: %d".formatted(type,count)));
 
+        IO.println("______________________________________________________________________");
+
+
+        TransactionRepository listRepository;
+        listRepository = new TransactionListRepository(transactions);
+
+       long starTimeList = System.nanoTime();
+        String notFoundOriginName = "C12345";
+        listRepository.findByOriginName(notFoundOriginName).ifPresentOrElse(System.out::println,
+                () -> System.out.println("Transação não encontrada para o cliente " + notFoundOriginName));
+
+        String existingOriginName = "C1868032458";
+        listRepository.findByOriginName(existingOriginName).ifPresentOrElse(System.out::println,
+                () -> System.out.println("Transação não encontrada para o cliente " + existingOriginName));
+        long endTimeList = System.nanoTime();
+        System.out.println("tempo de busca - List(ms): " + (endTimeList - starTimeList)/1_000_000.0);
+
+
+        listRepository = new TransactionMapRepository(transactions);
+
+        long starTimeMap = System.nanoTime();
+       // String existingOriginName = "C1868032458";
+        listRepository.findByOriginName(existingOriginName).ifPresentOrElse(System.out::println,
+                () -> System.out.println("Transação não encontrada para o cliente " + existingOriginName));
+
+        long endTimeMap = System.nanoTime();
+        System.out.println("tempo de busca - List(ms): " + (endTimeMap - starTimeMap)/1_000_000.0);
+
     }
+
+
 
 }
 

@@ -46,6 +46,7 @@ public class FraudAnalyzer {
     private Stream<Transaction> fraudStrean() {
         return transactions.stream().filter(Transaction::isFraud);
     }
+
     private Stream<Transaction> highValueFraudStream() {
         return fraudStrean()
                 .sorted(Comparator.comparing(Transaction::amount).reversed());
