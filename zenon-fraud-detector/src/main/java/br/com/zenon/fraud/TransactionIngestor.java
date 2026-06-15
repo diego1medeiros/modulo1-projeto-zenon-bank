@@ -19,42 +19,16 @@ public class TransactionIngestor {
         try {
             List<String> lines = Files.readAllLines(path);
 
-            return lines.stream().skip(1).limit(FRAUD_LIMIT).map(this::parseTransaction).filter(Optional::isPresent).map(Optional::get).toList();
+            return lines.stream().skip(1)
+                    .limit(FRAUD_LIMIT)
+                    .map(this::parseTransaction).filter(Optional::isPresent).map(Optional::get).toList();
 
         } catch (Exception e) {
             throw new RuntimeException("Erro ao ler o arquivo " + filname, e);
         }
     }
 
-   /* public List<Transaction> readOldSchool(String filname) {
 
-        ArrayList<Transaction> transactions = new ArrayList<>();
-
-        try (FileInputStream fis = new FileInputStream(filname);
-             Scanner scanner = new Scanner(fis)) {
-            int lineCount = 0;
-            while (scanner.hasNextLine()) {
-                String line = scanner.nextLine();
-
-                lineCount++;
-
-                if (lineCount == 1) {
-                    continue;
-                }
-                if (lineCount > 1001) {
-                    break;
-                }
-
-                var transaction = parseTransaction(line);
-                transactions.add(transaction);
-
-            }
-
-        } catch (Exception e) {
-            throw new RuntimeException("Erro ao ler o arquivo " + filname, e);
-        }
-        return transactions;
-    }*/
 
     private Optional<Transaction> parseTransaction(String line) {
         try {

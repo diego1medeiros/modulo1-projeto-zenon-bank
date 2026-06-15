@@ -60,6 +60,7 @@ public class Main {
 
         TransactionIngestor transactionIngestor = new TransactionIngestor();
         List<Transaction> transactions = transactionIngestor.read("data/PS_20174392719_1491204439457_log.csv");
+        System.out.println(transactions.size());
         transactions.stream().limit(10).forEach(System.out::println);
 
         List<Transaction> transactionsBadData = transactionIngestor.read("data/paysim_with_bad_data.csv");
