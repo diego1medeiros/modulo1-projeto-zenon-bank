@@ -11,7 +11,7 @@ import java.util.*;
 
 public class TransactionIngestor {
 
-    private static final int FRAUD_LIMIT = 100_000;
+    private static final int FRAUD_LIMIT = 10_000;
 
     public List<Transaction> read(String filname) {
 
